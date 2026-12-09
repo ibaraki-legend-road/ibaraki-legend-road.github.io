@@ -2664,16 +2664,28 @@
               }
             },
             {
-              label: '誰よりも早く練習場へ行き、自分のポジションの専門メニューを毎日30分積み上げる',
-              sub: '中学1年からプロ基準の自己管理を徹底し、周囲と差をつける',
-              effect: () => ({
-                img: p.position === 'GK' ? 'gk_gloves_training' : 'core_training',
-                title: '13歳の朝練が作ったプロの習慣',
-                text: '誰にも見られていない早朝の30分が、1年後の揺るぎない自信と技術へ変わっていった。',
-                deltas: { tech: 8, phys: 7, mental: 6 },
-                log: ['13歳・早朝自主練を日課に', '中学進学と同時に自己管理を徹底し、ポジションの専門性を磨いた。'],
-                next: pickEvent(['s6b_position_convert', 's6b_scout_rumor', 's6b_captain_rift'])
-              })
+              label: '両クラブの練習に参加し、肌に合った方のジュニアユースへ進む',
+              sub: '決め手は直感と居心地。その分、中学1年から誰よりも早い朝練を日課にする',
+              effect: () => {
+                const toKashima = p.hidden.kashima >= p.hidden.mito;
+                if (toKashima) {
+                  setClub('鹿島アントラーズJY', 'kashima', 'kashima');
+                  p.flags.sotaClub = 'mito';
+                } else {
+                  setClub('水戸ホーリーホックJY', 'mito', 'mito');
+                  p.flags.sotaClub = 'kashima';
+                }
+                return {
+                  img: p.position === 'GK' ? 'gk_gloves_training' : 'core_training',
+                  title: '13歳の朝練が作ったプロの習慣',
+                  text: toKashima
+                    ? '両方の練習に参加して選んだのは、鹿島の空気だった。誰にも見られていない早朝の30分が、1年後の揺るぎない自信と技術へ変わっていった。'
+                    : '両方の練習に参加して選んだのは、水戸の空気だった。誰にも見られていない早朝の30分が、1年後の揺るぎない自信と技術へ変わっていった。',
+                  deltas: { tech: 8, phys: 7, mental: 6, kashima: toKashima ? 10 : 0, mito: toKashima ? 0 : 10 },
+                  log: ['13歳・早朝自主練を日課に', toKashima ? '鹿島JY加入。中学進学と同時に自己管理を徹底し、ポジションの専門性を磨いた。' : '水戸JY加入。中学進学と同時に自己管理を徹底し、ポジションの専門性を磨いた。'],
+                  next: pickEvent(['s6b_position_convert', 's6b_scout_rumor', 's6b_captain_rift'])
+                };
+              }
             }
           ]
         },
