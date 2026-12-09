@@ -6811,7 +6811,7 @@
               sub: '監督の戦術にいち早く順応し、ベンチ入りから着実に信頼を積み上げる',
               effect: () => {
                 return {
-                  img: 'pro_signing',
+                  img: isKashima ? 'kashima_signing' : 'mito_signing',
                   title: '戦術理解と献身で掴んだ信頼',
                   text: '「プロで長く生き残るのは、お前みたいに自分の役割を冷静に見極められる選手だ」。静かな決意が強化部の信頼を勝ち取った。',
                   deltas: { iq: 9, tech: 6 },
@@ -6872,7 +6872,7 @@
                 addPosCareer(p, 1, 1, 1, 1);
                 unlockAchievement('cup_winner');
                 SFX.goal();
-                const winImg = p.position === 'GK' ? 'gk_pk_hero' : p.position === 'DF' ? 'df_aerial_header' : p.position === 'MF' ? 'mf_through_pass' : 'pro_chant_golura';
+                const winImg = p.position === 'GK' ? 'gk_pk_hero' : p.position === 'DF' ? 'df_aerial_header' : p.position === 'MF' ? 'mf_through_pass' : (isKashima ? 'homecoming_banner_kashima' : 'pro_chant_golura');
                 return {
                   img: winImg,
                   title: '国立の空にカップを掲げた日！カップ戦優勝！',
@@ -6918,7 +6918,7 @@
                   SFX.emotional();
                 }
                 return {
-                  img: won ? 'final_whistle_hug' : 'derby_defeat_rain',
+                  img: won ? (isKashima ? 'final_whistle_hug' : 'final_whistle_hug_mito') : 'derby_defeat_rain',
                   title: won ? '魂の統率で掴んだカップ戦制覇！' : 'あと一歩届かなかった国立の銀メダル',
                   text: won
                     ? '「あと5分、茨城の誇りを見せろ！」──その咆哮に突き動かされたチームが土壇場で勝ち越し、悲願のカップを掲げた。'
@@ -6971,7 +6971,7 @@
               effect: () => {
                 p.flags.salaryBattleWon = true;
                 return {
-                  img: 'pro_signing',
+                  img: isKashima ? 'kashima_signing' : isMito ? 'mito_signing' : 'contract_negotiation_desk',
                   title: '「結果で払わせる」強気の成果報酬契約',
                   text: '「面白い、その条件で握ろう」。強化部長も思わず笑みを浮かべた。退路を断つインセンティブ契約が、来季への猛烈な燃料になった。',
                   deltas: { mental: 10, tech: 6 },
@@ -6987,7 +6987,7 @@
                 p.hidden.kashima += isKashima ? 8 : 0;
                 p.hidden.mito += isMito ? 8 : 0;
                 return {
-                  img: isKashima ? 'kashima_signing' : 'mito_signing',
+                  img: isKashima ? 'kashima_signing' : isMito ? 'mito_signing' : 'contract_negotiation_desk',
                   title: 'クラブ愛を貫いた一発サイン',
                   text: '「お前みたいな選手がいてくれるから、このクラブは強いんだ」。強化部長が深く頭を下げ、翌日の新聞でも「茨城の魂」と称賛された。',
                   deltas: { lead: 10, mental: 6 },
@@ -7128,7 +7128,7 @@
                 p.flags.metPartner = true;
                 SFX.cheer();
                 return {
-                  img: p.position === 'GK' ? 'gk_diving_save' : 'pro_chant_golura',
+                  img: p.position === 'GK' ? 'gk_diving_save' : (isKashima ? 'ibaraki_new_heart' : isMito ? 'pro_chant_golura' : 'stadium'),
                   title: 'スタンドの笑顔に捧げた圧巻のパフォーマンス',
                   text: '彼女が初めて観戦した試合で、キャリア屈指のプレーを披露した。試合後、「泥だらけで走る姿、本当にかっこよかった」と目を輝かせる笑顔に胸が熱くなった。',
                   deltas: { tech: 8, mental: 9 },
@@ -7314,7 +7314,7 @@
                 addPosCareer(p, 8, 2, 2, 3);
                 unlockAchievement('iron_knee');
                 SFX.goal();
-                const retImg = p.position === 'GK' ? 'gk_diving_save' : p.position === 'DF' ? 'df_sliding_tackle' : p.position === 'MF' ? 'mf_through_pass' : 'pro_chant_golura';
+                const retImg = p.position === 'GK' ? 'gk_diving_save' : p.position === 'DF' ? 'df_sliding_tackle' : p.position === 'MF' ? 'mf_through_pass' : (isKashima ? 'homecoming_banner_kashima' : isMito ? 'pro_chant_golura' : 'europe_goal');
                 return {
                   img: retImg,
                   title: 'スタンディングオベーションの完全復活！',
@@ -7622,7 +7622,7 @@
               effect: () => {
                 SFX.cheer();
                 return {
-                  img: isKashima ? 'homecoming_banner_kashima' : 'homecoming_banner',
+                  img: isKashima ? 'homecoming_banner_kashima' : isMito ? 'homecoming_banner' : 'stadium',
                   title: '鳴り止まぬチャントと、誇り高き90分',
                   text: '試合後、自分の名前を呼ぶチャントがスタジアムに響き渡った。「ここまでやってきて、本当によかった」。心の底からそう思えた夜だった。',
                   deltas: { mental: 10, lead: 10 },
@@ -7984,7 +7984,7 @@
               sub: '数字に表れない「ロッカーの経験値と勝負強さ」をピンポイントで補う',
               effect: () => {
                 return {
-                  img: 'pro_signing',
+                  img: p.flags.managerClub === 'kashima' ? 'kashima_signing' : 'mito_signing',
                   title: '優勝への最後のピースとなったベテラン招聘',
                   text: '現役時代の人脈で直接電話を掛け、その日の夜に契約合意。終盤の苦しい試合で値千金の働きを見せ、強化部の慧眼が絶賛された。',
                   deltas: { iq: 10, lead: 10 },
@@ -8016,7 +8016,7 @@
                 p.hidden.rivalBond += 20;
                 SFX.emotional();
                 return {
-                  img: 'ibaraki_new_heart',
+                  img: p.flags.managerClub === 'kashima' ? 'ibaraki_new_heart' : 'ibaraki_new_heart_mito',
                   title: '茨城フットボールの歴史を変えた握手',
                   text: '鹿島と水戸の共同育成フェスや地域交流プロジェクトが発足。「ライバルがいるから強くなれる」──茨城が日本一のサッカー王国へと進化を始めた。',
                   deltas: { lead: 12, iq: 9 },
@@ -8334,7 +8334,7 @@
               effect: () => {
                 SFX.emotional();
                 return {
-                  img: 'ibaraki_new_heart',
+                  img: 'ibaraki_pride_sky',
                   title: 'みんなの想いが芝生になった「茨城ドリームフィールド」',
                   text: '地元工務店、農家、商店街、そしてかつてのチームメイトたちまでが手を挙げた。完成式典の夜、ナイター照明が灯った瞬間、涙が止まらなかった。',
                   deltas: { lead: 12, mental: 10 },
@@ -8534,7 +8534,7 @@
                 p.career.coachTitles += 1;
                 SFX.cheer();
                 return {
-                  img: 'final_whistle_hug',
+                  img: p.flags.managerClub === 'kashima' ? 'final_whistle_hug' : 'final_whistle_hug_mito',
                   title: '茨城魂が全国を制した夏の日',
                   text: '延長後半の劇的逆転ゴール！泥だらけで抱き合う教え子たちを見て、36歳で12人から始めたあの日を思い出し、熱い涙が溢れた。',
                   deltas: { mental: 12, phys: 8, lead: 10 },
