@@ -858,6 +858,7 @@
       if ('audioSession' in navigator) {
         try { navigator.audioSession.type = 'ambient'; } catch (e) {}
       }
+      startAssetPrefetch();
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) audioCtx = new AC();
@@ -1569,6 +1570,31 @@
         t.classList.add('opacity-0', 'translate-y-4');
         t.classList.remove('opacity-100', 'translate-y-0');
       }, 2600);
+    }
+
+    // 分割版では画像・BGMを裏で順に先読みし、場面ごとの表示ラグをなくす（単一ファイル版では data-src が無いので何もしない）
+    let __prefetchStarted = false;
+    function startAssetPrefetch() {
+      if (__prefetchStarted) return;
+      __prefetchStarted = true;
+      const urls = [];
+      document.querySelectorAll('#asset-store [data-src]').forEach(el => { if (el.dataset.src) urls.push(el.dataset.src); });
+      document.querySelectorAll('audio').forEach(a => { const u = a.getAttribute('src'); if (u && u.indexOf('assets/') === 0) urls.push(u); });
+      if (!urls.length) return;
+      let i = 0;
+      const step = () => {
+        if (i >= urls.length) return;
+        const url = urls[i++];
+        if (/\.mp3($|\?)/.test(url)) {
+          fetch(url).catch(() => {}).finally(() => setTimeout(step, 30));
+        } else {
+          const im = new Image();
+          im.onload = () => setTimeout(step, 30);
+          im.onerror = () => setTimeout(step, 30);
+          im.src = url;
+        }
+      };
+      setTimeout(step, 1200);
     }
 
     function getImgSrc(key) {
@@ -6270,6 +6296,7 @@
     // ==================== INITIALIZATION & EVENT BINDINGS ====================
     function init() {
       $('hero-bg-img').src = getImgSrc('stadium');
+      startAssetPrefetch();
       refreshResumeBanner();
 
       $('btn-audio').addEventListener('click', () => {
