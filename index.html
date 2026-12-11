@@ -175,6 +175,25 @@
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); }
     ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 999px; }
+  
+    /* PC・タブレット最適化：画面幅に応じて全体を拡大し、余白を減らす */
+    @media (min-width: 768px) {
+      html { font-size: 17px; }
+      .max-w-4xl { max-width: 62rem; }
+    }
+    @media (min-width: 1024px) {
+      html { font-size: 18.5px; }
+      .max-w-4xl { max-width: 64rem; }
+      main { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+    @media (min-width: 1440px) {
+      html { font-size: 20px; }
+      .max-w-4xl { max-width: 66rem; }
+    }
+    @media (min-width: 1920px) {
+      html { font-size: 22px; }
+      .max-w-4xl { max-width: 68rem; }
+    }
   </style>
 </head>
 <body data-theme="default" class="antialiased selection:bg-amber-400 selection:text-slate-950">
