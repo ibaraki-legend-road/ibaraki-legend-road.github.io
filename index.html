@@ -194,6 +194,11 @@
       html { font-size: 22px; }
       .max-w-4xl { max-width: 68rem; }
     }
+  
+    /* PCでは挿絵の高さ制限を外し、16:9のまま全体を見せる（上下の見切れ防止） */
+    @media (min-width: 768px) {
+      [class*="aspect-"] { max-height: none !important; }
+    }
   </style>
 </head>
 <body data-theme="default" class="antialiased selection:bg-amber-400 selection:text-slate-950">
